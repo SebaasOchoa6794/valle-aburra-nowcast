@@ -1,0 +1,58 @@
+:root{
+  --fondo:#0d1319;--panel:#151d26;--linea:#2b3846;--texto:#eef3f7;--suave:#a3b2c0;
+  --seca:#3a5364;--leve:#58b9f2;--moderada:#ffd23d;--fuerte:#ff4f3d;--muy_fuerte:#ff4fe0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;overflow:hidden;background:var(--fondo);color:var(--texto);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--leve);outline-offset:2px}
+#mapa{position:absolute;inset:0;background:var(--fondo)}
+.leaflet-container{font:inherit}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.75) contrast(.85) saturate(.25);opacity:.5}
+.leaflet-container .leaflet-control-attribution{background:#0d1319b3;color:var(--suave);font-size:10px}
+.leaflet-control-attribution a{color:inherit}
+header{position:absolute;z-index:1000;top:0;left:0;right:0;pointer-events:none;
+  padding:calc(env(safe-area-inset-top) + 14px) 16px 34px;
+  background:linear-gradient(#0d1319 60%,#0d131900)}
+h1{margin:0;font-size:22px;line-height:1.2;font-weight:700;text-wrap:balance}
+#detalle{margin:4px 0 0;color:var(--suave);font-size:14px}
+#aviso{margin:0 0 8px;padding:6px 10px;border-radius:6px;background:var(--moderada);color:#1d1700;font-size:14px;font-weight:600}
+.botones{position:absolute;z-index:900;right:12px;bottom:calc(var(--alto-panel,200px) + 14px);display:grid;gap:10px}
+.botones button{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--linea)}
+.botones svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#panel{position:absolute;z-index:1000;left:0;right:0;bottom:0;max-height:72dvh;overflow:auto;
+  padding:12px 16px calc(env(safe-area-inset-bottom) + 10px);background:var(--panel);border-top:1px solid var(--linea)}
+.capas{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.capas button{min-height:44px;color:var(--suave)}
+.capas button[aria-pressed=true]{background:var(--texto);color:var(--fondo);font-weight:600}
+.capas button:disabled{opacity:.45;cursor:default}
+.leyenda{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 4px;padding:0;list-style:none;font-size:11.5px;line-height:1.25}
+.leyenda i{display:block;height:10px;margin-bottom:4px;border-radius:2px}
+.leyenda small{display:block;color:var(--suave);font-size:10.5px}
+.sin_medicion{background:repeating-linear-gradient(135deg,#55636f 0 1.5px,#151d26 1.5px 5px)}
+.seca{background:var(--seca)}.leve{background:var(--leve)}.moderada{background:var(--moderada)}
+.fuerte{background:var(--fuerte)}.muy_fuerte{background:var(--muy_fuerte)}
+#abrir{width:100%;min-height:44px;color:var(--leve);font-weight:600}
+h2{margin:16px 0 6px;font-size:16px}
+#lluviosas{margin:0;padding:0;list-style:none}
+#lluviosas button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;padding:8px 0;text-align:left;border-top:1px solid var(--linea)}
+#lluviosas b{font-weight:600}
+#lluviosas .valor{font-variant-numeric:tabular-nums}
+#lluviosas .barra{grid-column:1/-1;height:6px;border-radius:3px}
+#secas,#sinmedir{margin:0;color:var(--suave)}
+.nota{margin:14px 0 0;color:var(--suave);font-size:13px}
+.zona{white-space:nowrap;color:#dfe8ef;font-size:11.5px;font-weight:600;text-shadow:0 0 3px #0d1319,0 0 3px #0d1319,0 0 5px #0d1319}
+.zona span{position:absolute;transform:translate(-50%,-50%)}
+.radar{height:10px;border-radius:2px;background:linear-gradient(90deg,#4f63d8,#35b83a 35%,#f0dc32 65%,#e63228);margin-top:12px}
+.extremos{display:flex;justify-content:space-between;margin:4px 0;font-size:12px;color:var(--suave)}
+.unidad{margin:0;color:var(--suave);font-size:11.5px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--texto)}
+.leaflet-popup-content{margin:12px 16px;font-size:14px}
+.leaflet-popup-content strong{display:block;font-size:16px}
+@media(min-width:800px){
+  #panel{left:16px;right:auto;bottom:16px;width:380px;border:1px solid var(--linea);border-radius:10px}
+  .botones{bottom:28px}
+  header{right:auto;max-width:560px}
+}

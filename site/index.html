@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1319">
+<meta name="description" content="Mapa comunitario de la lluvia medida en Medellín y el Valle de Aburrá.">
+<title>¿Dónde llueve? Valle de Aburrá</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="mapa" aria-label="Mapa de lluvia del Valle de Aburrá"></div>
+
+<header>
+  <p id="aviso" hidden></p>
+  <h1 id="titular">Cargando la lluvia…</h1>
+  <p id="detalle"></p>
+</header>
+
+<div class="botones">
+  <button id="ubicar" type="button" aria-label="Ver mi ubicación">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+  </button>
+  <button id="compartir" type="button" aria-label="Compartir">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg>
+  </button>
+</div>
+
+<section id="panel" aria-label="Lluvia por zonas">
+  <div class="capas" role="group" aria-label="Capa del mapa">
+    <button type="button" data-capa="medida" aria-pressed="true">Lluvia medida</button>
+    <button type="button" data-capa="radar" aria-pressed="false">Radar en prueba</button>
+  </div>
+  <div id="leyenda-medida">
+  <ul class="leyenda">
+    <li><i class="sin_medicion"></i>Sin medir</li>
+    <li><i class="seca"></i>Seco</li>
+    <li><i class="leve"></i>Leve<small>&lt; 2,5</small></li>
+    <li><i class="moderada"></i>Moderada<small>2,5–10</small></li>
+    <li><i class="fuerte"></i>Fuerte<small>10–50</small></li>
+    <li><i class="muy_fuerte"></i>Muy fuerte<small>50 o más</small></li>
+  </ul>
+  <p class="unidad">En mm/h, promedio de los últimos 15 minutos.</p>
+  </div>
+  <div id="leyenda-radar" hidden>
+    <div class="radar"></div>
+    <p class="extremos"><span>Eco débil</span><span>Eco fuerte</span></p>
+    <p class="unidad">Los puntos siguen mostrando la lluvia medida en el suelo.</p>
+  </div>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="lista">Ver todas las zonas</button>
+  <div id="lista" hidden>
+    <h2>Dónde llueve más</h2>
+    <ol id="lluviosas"></ol>
+    <h2>Sin lluvia</h2>
+    <p id="secas"></p>
+    <h2>Sin medición</h2>
+    <p id="sinmedir"></p>
+    <p class="nota">Herramienta comunitaria y orientativa. No es oficial ni reemplaza los avisos del SIATA. En una emergencia, llama al 123. Muestra lluvia, no el estado de las vías.</p>
+    <p class="nota">Datos: SIATA, Área Metropolitana del Valle de Aburrá. Límites: DANE y Alcaldía de Medellín.</p>
+  </div>
+</section>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

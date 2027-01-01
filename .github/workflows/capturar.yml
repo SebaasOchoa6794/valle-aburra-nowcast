@@ -1,0 +1,53 @@
+name: Capturar lluvia
+on:
+  workflow_dispatch:
+  schedule:
+    # Cada 15 min, fuera de la hora en punto. Cada ejecución hace 3 capturas.
+    - cron: "4,19,34,49 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: capturar
+  cancel-in-progress: false
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Abrir la rama de datos
+        run: |
+          git config --global user.name "capturador"
+          git config --global user.email "capturador@users.noreply.github.com"
+          if git ls-remote --exit-code origin datos >/dev/null; then
+            git fetch --depth 1 origin datos
+            git worktree add -B datos datos FETCH_HEAD
+          else
+            git worktree add --detach datos
+            cd datos
+            git checkout --orphan datos
+            git rm -rfq .
+          fi
+      - name: Tres capturas con 5 minutos entre ellas
+        run: |
+          buenas=0
+          for i in 1 2 3; do
+            inicio=$(date +%s)
+            if python captura/capturar.py --salida datos; then buenas=$((buenas + 1)); fi
+            (
+              cd datos
+              git add -A
+              git commit -qm "Captura $(TZ=America/Bogota date '+%F %H:%M')"
+              git push -q origin HEAD:datos || { sleep 10; git push -q origin HEAD:datos; }
+            )
+            if [ "$i" -lt 3 ]; then
+              falta=$((300 - $(date +%s) + inicio))
+              if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
+            fi
+          done
+          test "$buenas" -gt 0

@@ -1,0 +1,23 @@
+# Metodología y limitaciones
+
+**Intensidad.** `acumulado_15min × 4` da el promedio en mm/h de los últimos 15 minutos. No es intensidad instantánea.
+
+| Clase | mm/h |
+| --- | --- |
+| Seco | 0 |
+| Leve | menos de 2,5 |
+| Moderada | 2,5 a 10 |
+| Fuerte | 10 a 50 |
+| Muy fuerte | 50 o más |
+
+El corte de 2,5 está pendiente de confirmar.
+
+**Mancha de color.** Interpolación por distancia inversa hasta 3 km de cada estación, con borde difuminado. Más lejos se muestran rayas: «sin medir» no significa «seco».
+
+**Zonas.** Se usa la estación con más lluvia de cada zona. Una comuna grande puede tener lluvia fuerte en un extremo y estar seca en el otro.
+
+**Lectura dudosa.** Una estación en cero con al menos 3 vecinas a menos de 2,5 km y mediana de 2 mm o más se excluye del color y de las zonas.
+
+**Radar.** Se retiran el fondo y los anillos grises. Los ecos falsos aún no se filtran.
+
+**Lo que no hace.** No pronostica, no describe el estado de las vías y no sirve para decidir sobre crecientes o deslizamientos.
