@@ -134,7 +134,7 @@ function pintarPuntos() {
 async function actualizar() {
   try {
     const nuevo = await leer();
-    if (nuevo.generado !== datos?.generado) {
+    if (nuevo.version_datos !== datos?.version_datos) {
       datos = nuevo;
       if (datos.pluvios) {
         forma = await leerRadar(BASE, datos.radar, datos.pluvios.hora);
@@ -163,7 +163,7 @@ async function actualizar() {
     if (datos) titular();
     else {
       $('titular').textContent = 'No pudimos cargar los datos';
-      $('detalle').textContent = 'Revisa tu conexión. Volveremos a intentar en 5 minutos.';
+      $('detalle').textContent = 'Revisa tu conexión. Volveremos a intentar en 2 minutos.';
     }
   }
 }

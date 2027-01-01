@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.6.0 — 2027-01-01
+
+- Pluviómetros cada 2 minutos, entregados desde Cloudflare, con GitHub como respaldo.
+- El mapa abierto se actualiza cada 2 minutos.
+
 ## 0.5.0 — 2027-01-01
 
 - El mapa se puede instalar como ícono en Android, iPhone y computador, con un botón y una guía de tres pasos.
