@@ -24,11 +24,11 @@ El corte de 2,5 está pendiente de confirmar.
 | --- | --- |
 | Algún pluviómetro cercano mide lluvia | Confirmada |
 | Todos en cero y el eco es fuerte (rojo) | Posible |
-| Todos en cero y aparece un grupo de 8 píxeles que no estaba | Posible |
-| Todos en cero y el eco es fijo (60 % o más de los cuadros) o ruido suelto | Se oculta |
+| Todos en cero y aparece un grupo denso que no estaba (15 de 25 píxeles vecinos) | Posible |
+| Todos en cero y el eco es fijo (35 % o más de los cuadros) o ruido suelto | Se oculta |
 | No hay pluviómetros cerca o sus datos tienen más de 20 min de diferencia | Sin confirmar |
 
-Se comparan los cuadros de las últimas 6 horas; con menos de 6 cuadros, los ecos débiles quedan sin confirmar. El 31/12/2026, con 12 cuadros, el 94 % de los ecos sobre la zona medida eran fijos y todos los pluviómetros marcaban cero.
+Se comparan los cuadros de las últimas 6 horas; con menos de 6 cuadros, los ecos débiles quedan sin confirmar. El 31/12/2026, con 12 cuadros, el 94 % de los ecos sobre la zona medida aparecía en al menos el 60 % de los cuadros y todos los pluviómetros marcaban cero.
 
 **Riesgo del filtro.** Puede ocultar una llovizna que los pluviómetros todavía no miden. La imagen sin filtrar se guarda siempre para compararla. Falta validarlo con lluvia real. El terreno que refleja fuera de la zona medida sigue apareciendo como «sin confirmar».
 
