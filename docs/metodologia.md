@@ -12,7 +12,14 @@
 
 El corte de 2,5 está pendiente de confirmar.
 
-**Mancha de color.** Interpolación por distancia inversa hasta 3 km de cada estación, con borde difuminado. Más lejos se muestran rayas: «sin medir» no significa «seco».
+**Mancha de color.** La estación dice qué tan duro llueve y el radar, hasta dónde.
+
+- Hasta 1 km de una estación con lluvia, color pleno. De 1 a 3 km el color es un cálculo por distancia inversa y se desvanece.
+- Si el radar filtrado difiere 12 minutos o menos de los pluviómetros y también ve lluvia sobre la estación, recorta la mancha. Donde su eco es más débil que sobre la estación, la clase baja un paso por cada paso del color del radar. Es una comparación relativa, no una conversión del radar a mm/h.
+- Si el radar falta, está atrasado o no ve esa lluvia, queda solo el color desvanecido.
+- Más allá de 3 km se muestran rayas, aunque la tormenta siga: «sin medir» no significa «seco».
+
+Se revisó con dos aguaceros del 1 de enero de 2027 (La Ceja y la parte alta de Envigado). Falta compararlo con más lluvias.
 
 **Zonas.** Se usa la estación con más lluvia de cada zona. Una comuna grande puede tener lluvia fuerte en un extremo y estar seca en el otro.
 

@@ -48,6 +48,7 @@ flowchart LR
 - **One source can fail.** The other keeps updating, and the last valid reading stays visible with its real time.
 - **Old data looks old.** After 15 minutes the map warns about a delay; after 30 it turns gray.
 - **"Not measured" is not "dry".** Areas more than 3 km from a gauge are hatched instead of guessed.
+- **Estimates look like estimates.** Color is solid within 1 km of a wet gauge, then fades. Radar shapes the patch when both sources agree.
 - **Location stays on the device.** It is never sent to this project.
 - **Running cost: USD 0** on free tiers.
 
@@ -59,7 +60,7 @@ flowchart LR
 | Map | JavaScript, Leaflet, no framework or build step |
 | Scheduling | Cloudflare Workers cron, GitHub Actions as runner and backup |
 | Hosting | GitHub Pages |
-| Tests | 17 unit tests, run before every deploy |
+| Tests | 17 Python and 5 JavaScript unit tests, run before every deploy |
 
 ## Run it locally
 

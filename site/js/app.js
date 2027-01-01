@@ -1,5 +1,5 @@
 import { BASE, esEjemplo, leer, repetir } from './datos.js';
-import { LIMITES, clase, pintar, rayar } from './superficie.js';
+import { LIMITES, clase, estimar, leerRadar, pintar } from './superficie.js';
 
 const $ = (id) => document.getElementById(id);
 const NOMBRE = { sin_medicion: 'Sin medición', seca: 'Sin lluvia', leve: 'Lluvia leve', moderada: 'Lluvia moderada', fuerte: 'Lluvia fuerte', muy_fuerte: 'Lluvia muy fuerte' };
@@ -26,7 +26,7 @@ mapa.getPane('nombres').style.pointerEvents = 'none';
 const puntos = L.layerGroup().addTo(mapa);
 const nombres = L.layerGroup().addTo(mapa);
 const centros = {};
-let superficie, rayas, radar, yo, datos, capa = 'medida';
+let superficie, rayas, radar, forma, yo, datos, capa = 'medida';
 
 function encuadrar() {
   const alto = $('panel').offsetHeight;
@@ -136,10 +136,12 @@ async function actualizar() {
     if (nuevo.generado !== datos?.generado) {
       datos = nuevo;
       if (datos.pluvios) {
+        forma = await leerRadar(BASE, datos.radar, datos.pluvios.hora);
+        const pintado = pintar(datos.pluvios.estaciones, forma);
         superficie?.remove();
         rayas?.remove();
-        rayas = L.imageOverlay(rayar(datos.pluvios.estaciones), marco, { pane: 'tramas', opacity: 0.55 });
-        superficie = L.imageOverlay(pintar(datos.pluvios.estaciones), marco, { pane: 'lluvia' });
+        rayas = L.imageOverlay(pintado.rayas, marco, { pane: 'tramas', opacity: 0.55 });
+        superficie = L.imageOverlay(pintado.lluvia, marco, { pane: 'lluvia' });
         pintarPuntos();
         listas();
         ponerNombres();
@@ -164,6 +166,15 @@ async function actualizar() {
     }
   }
 }
+
+// Al tocar una mancha se dice qué se midió, dónde, y que el resto es un cálculo.
+mapa.on('click', ({ latlng }) => {
+  if (capa !== 'medida' || !datos?.pluvios || !marco.contains(latlng)) return;
+  const p = estimar(latlng.lat, latlng.lng, datos.pluvios.estaciones, forma);
+  if (!p?.estacion || p.clase === 'seca') return;
+  const e = p.estacion;
+  L.popup().setLatLng(latlng).setContent(`<strong>${NOMBRE[p.clase]}, estimada</strong>Aquí es un cálculo. A las ${horaDe(datos.pluvios.hora)} se midieron ${numero(e.mmh)} mm/h en ${limpio(e.nombre)}, a ${numero(p.km)} km.`).openOn(mapa);
+});
 
 function abrir(si) {
   $('lista').hidden = !si;

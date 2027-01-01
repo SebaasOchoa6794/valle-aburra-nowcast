@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 0.4.0 — 2027-01-01
+
+- La lluvia se pinta con color pleno solo hasta 1 km de la estación y se desvanece hasta 3 km.
+- El radar da forma a la mancha cuando coincide con la estación.
+- Al tocar una mancha se ve la medición de referencia y se aclara que ese punto es un cálculo.
+
 ## 0.3.0 — 2026-12-31
 
 - Licencia MIT para el código propio.
