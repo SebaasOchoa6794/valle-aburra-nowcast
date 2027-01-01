@@ -10,3 +10,4 @@
 | 6 | Mostrar «sin medir» distinto de «seco» | Aplicada en la fase 0 | Evita falsa precisión |
 | 7 | Tres capturas por ejecución | Aplicada en la fase 0 | El programador de GitHub puede retrasarse |
 | 8 | Filtrar el radar con pluviómetros y mostrar la certeza | Aprobada por Sebastian | Evita anunciar lluvia falsa; se adelantó de la fase 2 |
+| 9 | Usar Cloudflare como despertador y GitHub como respaldo | Aprobada por Sebastian | El horario de GitHub no arrancó en los primeros 40 minutos y puede omitir turnos |

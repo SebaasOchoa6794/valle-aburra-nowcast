@@ -2,6 +2,7 @@
 
 ```mermaid
 flowchart TD
+  T[Cloudflare: despertador cada 15 min] --> C
   P[Pluviómetros SIATA] --> C[captura/capturar.py]
   R[Radar SIATA] --> C
   C --> Q{¿Pasa el control de calidad?}

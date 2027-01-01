@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.3.0 — 2026-12-31
+
+- Despertador en Cloudflare; el horario de GitHub pasa a ser respaldo.
+
 ## 0.2.0 — 2026-12-31
 
 - Filtro del radar: oculta ecos fijos del terreno y distingue lluvia confirmada, posible y sin confirmar.

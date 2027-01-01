@@ -11,6 +11,7 @@ No es una herramienta oficial ni reemplaza los avisos del SIATA.
 | Carpeta | Qué contiene |
 | --- | --- |
 | `captura/` | Descarga, control de calidad y guardado (Python) |
+| `despertador/` | Worker de Cloudflare que lanza la captura cada 15 min |
 | `site/` | El mapa: HTML, CSS y JavaScript |
 | `tests/` | Pruebas automáticas |
 | `herramientas/` | Lluvia de ejemplo para ver el mapa sin internet |

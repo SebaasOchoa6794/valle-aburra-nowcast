@@ -2,7 +2,7 @@ name: Capturar lluvia
 on:
   workflow_dispatch:
   schedule:
-    # Cada 15 min, fuera de la hora en punto. Cada ejecución hace 3 capturas.
+    # Respaldo. Lo normal es que lo lance el despertador de Cloudflare.
     - cron: "4,19,34,49 * * * *"
 permissions:
   contents: write
@@ -35,6 +35,14 @@ jobs:
           fi
       - name: Tres capturas con 5 minutos entre ellas
         run: |
+          # El reloj de GitHub es el respaldo: si el despertador ya capturó, no repite.
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            ultima=$(git -C datos log -1 --format=%ct 2>/dev/null || echo 0)
+            if [ $(( $(date +%s) - ultima )) -lt 720 ]; then
+              echo "Hay una captura reciente; no hace falta otra."
+              exit 0
+            fi
+          fi
           buenas=0
           for i in 1 2 3; do
             inicio=$(date +%s)

@@ -9,7 +9,7 @@
 5. En **Actions**, abre **Publicar mapa** y pulsa **Run workflow**.
 6. Abre `https://TU-USUARIO.github.io/valle-aburra-nowcast/`.
 
-Después todo corre solo. No hay claves ni variables de entorno que configurar.
+Después todo corre solo. La única clave es la del despertador.
 
 ## Revisar la calidad de la fase 0
 
@@ -21,16 +21,22 @@ python captura/informe.py datos
 
 Se avanza si los pluviómetros alcanzan el 95 % durante 7 días.
 
+## Despertador
+
+`lluvia-despertador` es un Worker de Cloudflare que lanza *Capturar lluvia* en los minutos 1, 16, 31 y 46. Su código está en `despertador/`. El horario de GitHub queda como respaldo y no repite si hubo una captura en los últimos 12 minutos.
+
+Necesita un secreto llamado `GITHUB_TOKEN`: una llave *fine-grained* de GitHub limitada a este repositorio, con permiso **Actions: Read and write**. Cuando venza, crea otra y reemplázala en **Workers & Pages → lluvia-despertador → Settings → Variables and Secrets**.
+
 ## Detenerlo
 
-En **Actions → Capturar lluvia → ⋯ → Disable workflow**. El mapa avisará que los datos son viejos.
+En **Actions → Capturar lluvia → ⋯ → Disable workflow**. El despertador seguirá intentándolo y GitHub lo rechazará; para apagarlo también, borra su *Cron Trigger* en Cloudflare. El mapa avisará que los datos son viejos.
 
 ## Problemas frecuentes
 
 | Síntoma | Causa probable | Qué hacer |
 | --- | --- | --- |
 | «No pudimos cargar los datos» | Aún no existe la rama `datos` o el repositorio es privado | Ejecutar *Capturar lluvia*; hacerlo público |
-| «Datos con retraso» | GitHub retrasó la ejecución | Esperar; si es frecuente, pasar a un VPS |
+| «Datos con retraso» | La llave venció o GitHub está saturado | Revisar los registros de `lluvia-despertador` en Cloudflare: 401 indica llave vencida |
 | La captura falla con `DatosInvalidos` | El SIATA cambió el formato | Comparar con `docs/fuentes/siata.md` |
 | «Radar en prueba» no se puede pulsar | El último cuadro tiene más de 25 min | Nada; se activa solo |
 | La captura dejó de correr | GitHub la desactiva tras 60 días sin actividad | Activarla en *Actions* |

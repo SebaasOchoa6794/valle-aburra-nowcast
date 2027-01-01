@@ -1,0 +1,10 @@
+{
+  "name": "lluvia-despertador",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Hora UTC. Cada 15 minutos; cada ejecución hace 3 capturas.
+  "triggers": { "crons": ["1,16,31,46 * * * *"] },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
