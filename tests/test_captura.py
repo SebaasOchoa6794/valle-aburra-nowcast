@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -14,6 +15,7 @@ sys.path[:0] = [str(RAIZ / "captura"), str(RAIZ / "herramientas")]
 import calidad  # noqa: E402
 import capturar  # noqa: E402
 import ejemplo  # noqa: E402
+import filtro  # noqa: E402
 import informe  # noqa: E402
 import radar  # noqa: E402
 
@@ -93,6 +95,64 @@ class Ciclo(unittest.TestCase):
             texto = informe.informe(t)
             self.assertIn("4 de 7 (57.1 %)", texto)
             self.assertIn("Hueco más largo: 20 min", texto)
+
+
+LIMITES = {"north": 6.5, "south": 6.0, "east": -75.3, "west": -75.8}
+
+
+def cuadro(*bloques, color=(30, 180, 30)):
+    a = np.zeros((110, 110, 4), np.uint8)
+    for y, x in bloques:
+        a[y:y + 5, x:x + 5] = (*color, 255)
+    return a
+
+
+def estacion(y, x, llueve, estado="ok"):
+    lat, lon = filtro.coordenadas((110, 110), LIMITES)
+    return {"lat": lat[y], "lon": lon[x], "llueve": llueve, "estado": estado}
+
+
+class Filtro(unittest.TestCase):
+    FIJO, NUEVO = (50, 50), (55, 50)
+
+    def clase(self, actual, historia, estaciones, lugar):
+        return filtro.clasificar(actual, historia, estaciones, LIMITES)[lugar[0] + 2, lugar[1] + 2]
+
+    def test_mancha_fija_con_suelo_seco_se_oculta(self):
+        a = cuadro(self.FIJO)
+        self.assertEqual(self.clase(a, [a] * 10, [estacion(52, 52, False)], self.FIJO), filtro.OCULTO)
+
+    def test_lluvia_en_el_suelo_confirma_aunque_sea_fija(self):
+        a = cuadro(self.FIJO)
+        e = [estacion(52, 52, True), estacion(53, 53, False)]
+        self.assertEqual(self.clase(a, [a] * 10, e, self.FIJO), filtro.CONFIRMADO)
+
+    def test_eco_que_aparece_es_posible(self):
+        a = cuadro(self.FIJO, self.NUEVO)
+        h = [cuadro(self.FIJO)] * 9 + [a]
+        e = [estacion(52, 52, False)]
+        self.assertEqual(self.clase(a, h, e, self.NUEVO), filtro.POSIBLE)
+        self.assertEqual(self.clase(a, h, e, self.FIJO), filtro.OCULTO)
+
+    def test_eco_fuerte_nunca_se_oculta(self):
+        a = cuadro(self.FIJO, color=(230, 40, 20))
+        self.assertEqual(self.clase(a, [a] * 10, [estacion(52, 52, False)], self.FIJO), filtro.POSIBLE)
+
+    def test_sin_estacion_util_queda_sin_confirmar(self):
+        a = cuadro(self.FIJO)
+        for e in ([], [estacion(5, 5, False)], [estacion(52, 52, False, "dudosa")]):
+            self.assertEqual(self.clase(a, [a] * 10, e, self.FIJO), filtro.SIN_CONFIRMAR)
+
+    def test_con_poca_historia_no_se_oculta(self):
+        a = cuadro(self.FIJO)
+        self.assertEqual(self.clase(a, [a] * 2, [estacion(52, 52, False)], self.FIJO), filtro.SIN_CONFIRMAR)
+
+    def test_original_intacto_y_filtrado_publicado(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = ejemplo.crear(Path(t), AHORA)["radar"]
+            self.assertTrue((Path(t) / r["cuadros"][-1]["archivo"]).exists())
+            self.assertTrue((Path(t) / r["filtrado"]["archivo"]).exists())
+            self.assertGreater(r["filtrado"]["pixeles"]["confirmado"], 0)
 
 
 class Radar(unittest.TestCase):

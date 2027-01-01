@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.2.0 — 2026-12-31
+
+- Filtro del radar: oculta ecos fijos del terreno y distingue lluvia confirmada, posible y sin confirmar.
+- El mapa solo muestra el radar filtrado. El original se conserva.
+
 ## 0.1.0 — 2026-12-31
 
 - Captura de pluviómetros y radar con control de calidad.

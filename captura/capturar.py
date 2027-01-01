@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import calidad  # noqa: E402
 import config as c  # noqa: E402
+import filtro  # noqa: E402
 import radar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -38,11 +39,14 @@ def escribir(ruta, contenido):
     os.replace(temporal, ruta)
 
 
+def leer_zonas():
+    return json.loads((RAIZ / "site/geo/zonas.geojson").read_text("utf-8"))
+
+
 def capturar_pluvios(salida, ahora, traer):
     crudo = json.loads(traer(c.URL_PLUVIOS))
     estaciones, hora = calidad.leer_estaciones(crudo, ahora)
-    zonas = json.loads((RAIZ / "site/geo/zonas.geojson").read_text("utf-8"))
-    resumen = calidad.resumir_zonas(estaciones, zonas)
+    resumen = calidad.resumir_zonas(estaciones, leer_zonas())
     filas = ["codigo,mm15,llueve,estado"] + [
         f"{e['codigo']},{'' if e['mm15'] is None else e['mm15']},{int(e['llueve'])},{e['estado']}"
         for e in estaciones]
@@ -93,6 +97,18 @@ def ciclo(salida, ahora=None, traer=descargar):
             nuevo[nombre] = anterior.get(nombre)
             print(f"{nombre}: {nuevo['errores'][nombre]}", file=sys.stderr)
 
+    if nuevo["radar"] and "radar" not in nuevo["errores"]:
+        try:
+            png, resumen = filtro.filtrar(salida, nuevo["radar"], nuevo["pluvios"], leer_zonas())
+            # El nombre incluye la captura: el mismo cuadro se recalcula con pluviómetros nuevos.
+            archivo = f"historico/{ahora:%Y-%m-%d}/radar_filtrado/{ahora:%H%M%S}.png"
+            escribir(salida / archivo, png)
+            nuevo["radar"]["filtrado"] = {"archivo": archivo, **resumen}
+        except Exception as error:
+            # Sin filtro no se muestra el radar: es mejor nada que lluvia falsa.
+            nuevo["errores"]["filtro"] = f"{type(error).__name__}: {error}"[:200]
+            print(f"filtro: {nuevo['errores']['filtro']}", file=sys.stderr)
+
     registro = salida / f"historico/{ahora:%Y-%m-%d}/registro.csv"
     registro.parent.mkdir(parents=True, exist_ok=True)
     nueva = not registro.exists()
@@ -113,4 +129,4 @@ if __name__ == "__main__":
     if resultado["pluvios"]:
         print(f"{len(resultado['pluvios']['estaciones'])} estaciones, "
               f"{sum(e['llueve'] for e in resultado['pluvios']['estaciones'])} con lluvia")
-    sys.exit(1 if len(resultado["errores"]) == 2 else 0)
+    sys.exit(1 if {"pluvios", "radar"} <= set(resultado["errores"]) else 0)

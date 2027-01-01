@@ -77,7 +77,12 @@ function titular() {
   if (capa === 'radar') {
     const r = datos.radar;
     $('titular').textContent = `Radar de las ${horaDe(r.hora)}`;
-    $('detalle').textContent = `Hace ${minutos(r.hora)} min · en prueba: puede mostrar manchas donde no llueve`;
+    const posible = r.filtrado.posible_en;
+    const que = !r.filtrado.contrastado ? 'sin contrastar con los pluviómetros'
+      : posible.length ? `posible lluvia en ${posible.slice(0, 3).join(', ')}`
+      : lluviosas.length ? `llueve en ${lluviosas.slice(0, 2).map((z) => z.zona).join(' y ')}`
+      : 'sin señales de lluvia sobre las estaciones';
+    $('detalle').textContent = `Hace ${minutos(r.hora)} min · ${que}`;
   } else {
     const viejo = edad > 30;
     $('titular').textContent = viejo ? `Los datos son de las ${horaDe(p.hora)}`
@@ -141,11 +146,11 @@ async function actualizar() {
       }
       radar?.remove();
       radar = null;
-      const cuadro = datos.radar?.cuadros.at(-1);
+      const cuadro = datos.radar?.filtrado;
       const fresco = cuadro && minutos(cuadro.hora) <= 25;
       if (fresco) {
         const l = datos.radar.limites;
-        radar = L.imageOverlay(BASE + cuadro.archivo, [[l.south, l.west], [l.north, l.east]], { pane: 'lluvia', opacity: 0.85 });
+        radar = L.imageOverlay(BASE + cuadro.archivo, [[l.south, l.west], [l.north, l.east]], { pane: 'lluvia', opacity: 0.9 });
       } else if (capa === 'radar') capa = 'medida';
       document.querySelector('[data-capa=radar]').disabled = !fresco;
     }

@@ -14,7 +14,7 @@
 
 - Lista: `https://siata.gov.co/data/siata_app/animacion_radar.json`
 - Imágenes PNG de 515 × 496 px, cada 5–6 min. Límites: 5,1 a 7,3 de latitud y −76,6 a −74,3 de longitud.
-- El equipo fue retirado del geoportal por errores. El 31/12/2026, dos imágenes separadas unos 15 min mostraron la misma mancha junto al radar mientras la tormenta del oriente cambiaba: probable eco fijo del terreno, pendiente de filtrar en la fase 2.
+- El equipo fue retirado del geoportal por errores. El 31/12/2026, dos imágenes separadas unos 15 min mostraron la misma mancha junto al radar mientras la tormenta del oriente cambiaba: probable eco fijo del terreno; se oculta con `captura/filtro.py`.
 
 ## Uso
 
