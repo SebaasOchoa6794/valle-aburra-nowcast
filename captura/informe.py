@@ -17,23 +17,30 @@ def informe(carpeta, desde=None):
     if not filas:
         return "Todavía no hay capturas."
     horas = sorted(datetime.fromisoformat(f["captura"]) for f in filas)
-    periodo = (horas[-1] - horas[0]).total_seconds() / 60
-    esperadas = int(periodo // PASO_MIN) + 1
-    # Se cuentan intervalos de 5 min cubiertos, para que dos capturas seguidas no tapen un hueco.
-    def cubiertos(campo):
-        return len({int((datetime.fromisoformat(f["captura"]) - horas[0]).total_seconds() // (PASO_MIN * 60))
-                    for f in filas if f[campo] == "1"})
+    esperadas = round((horas[-1] - horas[0]).total_seconds() / 60 / PASO_MIN) + 1
+
+    def fuente(campo):
+        """Lecturas perdidas y hueco más largo. Cuenta lo que falta entre dos lecturas buenas,
+        para que unos segundos de retraso no parezcan una pérdida ni dos seguidas tapen un hueco."""
+        buenas = [datetime.fromisoformat(f["captura"]) for f in filas if f[campo] == "1"]
+        if not buenas:
+            return f"0 de {esperadas} (0.0 %)"
+        buenas = sorted(buenas)
+        perdidas = sum(max(0, round((b - a).total_seconds() / 60 / PASO_MIN) - 1) for a, b in zip(buenas, buenas[1:]))
+        # Lo que falta antes de la primera lectura buena y después de la última.
+        perdidas += sum(round(d.total_seconds() / 60 / PASO_MIN) for d in (buenas[0] - horas[0], horas[-1] - buenas[-1]))
+        n = esperadas - perdidas
+        hueco, inicio = max(((b - a, a) for a, b in zip(buenas, buenas[1:])), default=(timedelta(), buenas[0]))
+        return (f"{n} de {esperadas} ({100 * n / esperadas:.1f} %), hueco más largo: "
+                f"{hueco.total_seconds() / 60:.0f} min desde {inicio:%Y-%m-%d %H:%M}")
     radares = {f"{r.parent.parent.name} {r.stem}" for r in Path(carpeta).glob("historico/*/radar/*.png")}
     if desde:
         radares = {r for r in radares if r >= desde[:16].replace("T", " ").replace(":", "")}
-    hueco = max((b - a for a, b in zip(horas, horas[1:])), default=timedelta())
-    linea = lambda n: f"{n} de {esperadas} ({min(100, 100 * n / esperadas):.1f} %)"
     return "\n".join([
         f"Periodo: {horas[0]:%Y-%m-%d %H:%M} a {horas[-1]:%Y-%m-%d %H:%M}",
-        f"Pluviómetros: {linea(cubiertos('pluvios_ok'))}",
-        f"Radar, consultas: {linea(cubiertos('radar_ok'))}",
+        f"Pluviómetros: {fuente('pluvios_ok')}",
+        f"Radar, consultas: {fuente('radar_ok')}",
         f"Radar, imágenes distintas: {len(radares)}",
-        f"Hueco más largo: {hueco.total_seconds() / 60:.0f} min",
         "Meta para pasar de fase: 95 % en pluviómetros durante 7 días.",
     ])
 

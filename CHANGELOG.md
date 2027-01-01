@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.6.1 — 2027-01-01
+
+- Corregido el informe de calidad: unos segundos de retraso contaban como lectura perdida, y el hueco más largo no incluía las fallas de la fuente.
+
 ## 0.6.0 — 2027-01-01
 
 - Pluviómetros cada 3 minutos, entregados desde Cloudflare, con GitHub como respaldo.

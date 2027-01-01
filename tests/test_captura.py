@@ -95,7 +95,18 @@ class Ciclo(unittest.TestCase):
                 ejemplo.crear(Path(t), AHORA + timedelta(minutes=m))
             texto = informe.informe(t)
             self.assertIn("4 de 7 (57.1 %)", texto)
-            self.assertIn("Hueco más largo: 20 min", texto)
+            self.assertIn("hueco más largo: 20 min", texto)
+
+    def test_informe_tolera_segundos_de_retraso_y_ve_fallas(self):
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "historico/2027-01-01/registro.csv"
+            ruta.parent.mkdir(parents=True)
+            # 21 capturas con unos segundos de variación; los pluviómetros fallan en tres seguidas.
+            filas = [f"{(AHORA + timedelta(minutes=5 * i, seconds=(i % 3) * 20 - 20)).isoformat()},{int(i not in (8, 9, 10))},1,," for i in range(21)]
+            ruta.write_text("captura,pluvios_ok,radar_ok,hora_pluvios,hora_radar\n" + "\n".join(filas), "utf-8")
+            texto = informe.informe(d)
+            self.assertIn("Pluviómetros: 18 de 21 (85.7 %), hueco más largo: 20 min", texto)
+            self.assertIn("Radar, consultas: 21 de 21 (100.0 %)", texto)
 
 
 LIMITES = {"north": 6.5, "south": 6.0, "east": -75.3, "west": -75.8}
