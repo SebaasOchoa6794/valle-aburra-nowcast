@@ -42,3 +42,7 @@ pip install -r requirements.txt
 python -m unittest discover -s tests
 herramientas/ver.sh   # http://127.0.0.1:8123/
 ```
+
+## Licencia
+
+El código propio del proyecto usa la [licencia MIT](LICENSE). No cubre los datos del SIATA, los límites geográficos, el mapa base ni Leaflet, que conservan sus propias condiciones.

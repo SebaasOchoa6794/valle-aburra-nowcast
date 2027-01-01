@@ -87,3 +87,7 @@ Detailed documentation is in Spanish: [architecture](docs/arquitectura.md), [met
 ## Credits
 
 Rain and radar data: SIATA, Área Metropolitana del Valle de Aburrá. Boundaries: DANE and Alcaldía de Medellín. Map: OpenStreetMap contributors. Map library: Leaflet.
+
+## License
+
+The project's own code is available under the [MIT License](LICENSE). The license does not cover SIATA data, boundary data, map tiles or Leaflet, which keep their own terms.

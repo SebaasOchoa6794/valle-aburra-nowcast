@@ -2,6 +2,7 @@
 
 ## 0.3.0 — 2026-12-31
 
+- Licencia MIT para el código propio.
 - Portada del repositorio en inglés; la versión en español pasa a `README.es.md`.
 - Despertador en Cloudflare; el horario de GitHub pasa a ser respaldo.
 
