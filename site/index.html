@@ -66,6 +66,15 @@
 </section>
 
 <script src="vendor/leaflet.js"></script>
+<script>
+// Si el mapa no logra arrancar, se dice en vez de quedar cargando para siempre.
+setTimeout(() => {
+  const t = document.getElementById('titular');
+  if (!t.textContent.startsWith('Cargando')) return;
+  t.textContent = 'No pudimos abrir el mapa';
+  document.getElementById('detalle').textContent = 'Revisa tu conexión y vuelve a cargar la página.';
+}, 25000);
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

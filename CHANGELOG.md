@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.4.1 — 2027-01-01
+
+- Corregido: tras una publicación, el navegador podía mezclar archivos viejos y nuevos y el mapa no abría. Cada publicación lleva ahora su versión en los archivos.
+- Si el mapa no arranca en 25 segundos, se avisa.
+
 ## 0.4.0 — 2027-01-01
 
 - La lluvia se pinta con color pleno solo hasta 1 km de la estación y se desvanece hasta 3 km.
