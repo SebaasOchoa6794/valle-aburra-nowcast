@@ -2,8 +2,9 @@
 
 ## 0.6.0 — 2027-01-01
 
-- Pluviómetros cada 2 minutos, entregados desde Cloudflare, con GitHub como respaldo.
-- El mapa abierto se actualiza cada 2 minutos.
+- Pluviómetros cada 3 minutos, entregados desde Cloudflare, con GitHub como respaldo.
+- El mapa abierto consulta cada 2 minutos y se actualiza al volver a la app.
+- Las apps instaladas detectan una versión nueva y se recargan solas.
 
 ## 0.5.0 — 2027-01-01
 

@@ -21,4 +21,4 @@ flowchart TD
 
 ## Límite de este montaje
 
-**Lectura en vivo.** GitHub guarda sus archivos en caché hasta 5 minutos. Para evitar esa demora, el trabajo `en-vivo` lee los pluviómetros cada 2 minutos y los envía al Worker `lluvia-en-vivo` de Cloudflare, que los entrega al mapa. El mapa usa la lectura más reciente de las dos fuentes: si Cloudflare falla, sigue con GitHub; si falla GitHub, sigue sin radar. El Worker no lee el SIATA directamente porque la conexión desde Cloudflare falló con error 522 en la mayoría de los intentos. La versión pública usará Cloudflare R2, según el análisis aprobado.
+**Lectura en vivo.** GitHub guarda sus archivos en caché hasta 5 minutos. Para evitar esa demora, `captura/en_vivo.py` lee los pluviómetros cada 3 minutos y los envía al Worker `lluvia-en-vivo` de Cloudflare, que los entrega al mapa. El mapa usa la lectura más reciente de las dos fuentes: si Cloudflare falla, sigue con GitHub; si falla GitHub, sigue sin radar. El Worker no lee el SIATA directamente porque la conexión desde Cloudflare falló con error 522 en la mayoría de los intentos. La versión pública usará Cloudflare R2, según el análisis aprobado.

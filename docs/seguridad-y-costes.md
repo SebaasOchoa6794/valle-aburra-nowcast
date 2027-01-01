@@ -11,4 +11,4 @@
 ## Lectura en vivo
 
 - **Sin claves guardadas:** en cada envío GitHub firma una identificación temporal (OIDC). El Worker comprueba la firma y solo acepta el flujo `capturar.yml` de la rama `main` de este repositorio.
-- **Cupo gratis de Cloudflare:** 720 escrituras al día de 1.000, y hasta 100.000 consultas al día entre todos los Workers de la cuenta. Si se agota, el mapa sigue con los datos de GitHub.
+- **Cupo gratis de Cloudflare:** unas 480 escrituras al día de 1.000, y hasta 100.000 consultas al día entre todos los Workers de la cuenta. Si se agota, el mapa sigue con los datos de GitHub.

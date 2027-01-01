@@ -6,6 +6,7 @@ on:
     - cron: "4,19,34,49 * * * *"
 permissions:
   contents: write
+  id-token: write   # para identificarse ante Cloudflare sin guardar claves
 concurrency:
   group: capturar
   cancel-in-progress: false
@@ -43,6 +44,9 @@ jobs:
               exit 0
             fi
           fi
+          # En paralelo: pluviómetros cada 3 minutos para el mapa en vivo. Si falla, lo demás sigue.
+          python captura/en_vivo.py --minutos 13 &
+          en_vivo=$!
           buenas=0
           for i in 1 2 3; do
             inicio=$(date +%s)
@@ -58,22 +62,5 @@ jobs:
               if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
             fi
           done
+          wait "$en_vivo" || echo "::warning::La lectura en vivo falló en este turno"
           test "$buenas" -gt 0
-
-  # Solo pluviómetros, cada 2 minutos. Si falla, el trabajo de arriba sigue igual.
-  en-vivo:
-    # El reloj de GitHub es solo el respaldo del trabajo de arriba.
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      id-token: write   # para identificarse ante Cloudflare sin guardar claves
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: python captura/en_vivo.py --minutos 13

@@ -61,9 +61,13 @@ export function repetir(tarea) {
       programar(CADA_MS + Math.random() * 20_000);
     }, ms);
   };
-  document.addEventListener('visibilitychange', () => {
+  // Al volver a la app se actualiza de una vez: en segundo plano el celular la pausa.
+  const volver = () => {
     if (document.hidden) clearTimeout(reloj);
-    else programar(Math.max(0, ultima + CADA_MS - Date.now()));
-  });
+    else programar(Date.now() - ultima > 30_000 ? 0 : CADA_MS);
+  };
+  document.addEventListener('visibilitychange', volver);
+  addEventListener('pageshow', (e) => { if (e.persisted) volver(); });
+  addEventListener('online', volver);
   programar(CADA_MS + Math.random() * 20_000);
 }

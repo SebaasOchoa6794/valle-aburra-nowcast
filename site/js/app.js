@@ -1,5 +1,6 @@
 import { BASE, esEjemplo, leer, repetir } from './datos.js';
 import { prepararInstalacion } from './instalar.js';
+import { revisarVersion } from './version.js';
 import { LIMITES, clase, estimar, leerRadar, pintar } from './superficie.js';
 
 const $ = (id) => document.getElementById(id);
@@ -214,4 +215,7 @@ encuadrar();
 ponerNombres();
 mapa.on('zoomend', ponerNombres);
 repetir(actualizar);
+const ocupada = () => !$('lista').hidden || $('guia').open || capa === 'radar' || !!document.querySelector('.leaflet-popup');
+document.addEventListener('visibilitychange', () => revisarVersion(ocupada));
+setInterval(() => revisarVersion(ocupada), 60_000);
 setInterval(titular, 60_000);

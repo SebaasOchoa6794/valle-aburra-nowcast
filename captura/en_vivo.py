@@ -1,4 +1,4 @@
-"""Lee los pluviómetros cada 2 minutos y los envía a Cloudflare, que los entrega al mapa.
+"""Lee los pluviómetros cada 3 minutos y los envía a Cloudflare, que los entrega al mapa.
 
 Solo funciona dentro de GitHub Actions. Uso: python captura/en_vivo.py --minutos 13
 """
@@ -17,12 +17,12 @@ import capturar  # noqa: E402
 import config as c  # noqa: E402
 
 DESTINO = "https://lluvia-en-vivo.sebastian-taborda-ochoa1995.workers.dev/pluvios"
-CADA_S = 120
-MARGEN_S = 50  # el SIATA publica en los minutos pares y tarda unos segundos
+CADA_S = 180
+MARGEN_S = 50  # el SIATA publica al empezar un minuto par y tarda unos segundos
 
 
 def espera(ahora_s):
-    """Segundos hasta la próxima lectura: minuto par más el margen."""
+    """Segundos hasta la próxima lectura."""
     return (MARGEN_S - ahora_s) % CADA_S or CADA_S
 
 

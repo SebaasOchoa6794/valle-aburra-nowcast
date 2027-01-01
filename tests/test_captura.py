@@ -174,11 +174,11 @@ class EnVivo(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(vivo, capturar.capturar_pluvios(Path(d), AHORA, lambda url: crudo))
 
-    def test_espera_al_minuto_par(self):
+    def test_espera_entre_lecturas(self):
         for ahora in (0, 49, 50, 51, 119, 120, 1234567):
             pausa = en_vivo.espera(ahora)
-            self.assertTrue(0 < pausa <= 120)
-            self.assertEqual((ahora + pausa) % 120, 50)
+            self.assertTrue(0 < pausa <= 180)
+            self.assertEqual((ahora + pausa) % 180, 50)
 
 
 if __name__ == "__main__":
