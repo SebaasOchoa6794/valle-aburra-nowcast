@@ -15,6 +15,7 @@ sys.path[:0] = [str(RAIZ / "captura"), str(RAIZ / "herramientas")]
 import calidad  # noqa: E402
 import capturar  # noqa: E402
 import ejemplo  # noqa: E402
+import en_vivo  # noqa: E402
 import filtro  # noqa: E402
 import informe  # noqa: E402
 import radar  # noqa: E402
@@ -165,6 +166,33 @@ class Radar(unittest.TestCase):
         self.assertEqual(r.getpixel((50, 50))[3], 255)
         self.assertEqual(r.getpixel((10, 10))[3], 0)
 
+
+class EnVivo(unittest.TestCase):
+    def test_da_lo_mismo_que_la_captura(self):
+        crudo = json.dumps(ejemplo.geojson(AHORA, ejemplo.tormenta)).encode()
+        vivo = en_vivo.leer(AHORA, lambda url: crudo)["pluvios"]
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(vivo, capturar.capturar_pluvios(Path(d), AHORA, lambda url: crudo))
+
+    def test_espera_al_minuto_par(self):
+        for ahora in (0, 49, 50, 51, 119, 120, 1234567):
+            pausa = en_vivo.espera(ahora)
+            self.assertTrue(0 < pausa <= 120)
+            self.assertEqual((ahora + pausa) % 120, 50)
+
+    def test_publica_una_sola_version(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            remoto, local = Path(d) / "r.git", Path(d) / "l"
+            subprocess.run(["git", "init", "-q", "--bare", str(remoto)], check=True)
+            subprocess.run(["git", "clone", "-q", str(remoto), str(local)], check=True, capture_output=True)
+            for k, v in (("user.name", "x"), ("user.email", "x@x")):
+                subprocess.run(["git", "-C", str(local), "config", k, v], check=True)
+            for n in (1, 2, 3):
+                en_vivo.publicar(local, {"n": n})
+            ver = lambda *a: subprocess.run(["git", "-C", str(remoto), *a], check=True, capture_output=True, text=True).stdout.strip()
+            self.assertEqual(ver("rev-list", "--count", "vivo"), "1")
+            self.assertEqual(ver("show", "vivo:pluvios.json"), '{"n":3}')
 
 if __name__ == "__main__":
     unittest.main()

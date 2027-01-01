@@ -3,7 +3,7 @@
 URL_PLUVIOS = "https://geoportal.siata.gov.co/fastgeoapi/geodata/geodataJson/3/pluvios_v2"
 URL_RADAR = "https://siata.gov.co/data/siata_app/animacion_radar.json"
 SERVIDOR_RADAR = "https://siata.gov.co/"
-AGENTE = "ValleAburraNowcast/0.1 (proyecto comunitario; una consulta cada 5 min)"
+AGENTE = "ValleAburraNowcast/0.1 (proyecto comunitario; una consulta cada 2 min)"
 
 ESPERA_S = 20          # tiempo máximo por descarga
 INTENTOS = 2
