@@ -4,5 +4,7 @@
   "compatibility_date": "2027-01-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Una escritura cada 2 minutos: 720 al día de las 1.000 gratis.
+  "kv_namespaces": [{ "binding": "LLUVIA", "id": "466b61dd90ab4c82891e824df7c4d46d" }],
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

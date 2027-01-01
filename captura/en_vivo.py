@@ -1,13 +1,13 @@
-"""Lee los pluviómetros cada 2 minutos y los publica en la rama "vivo".
+"""Lee los pluviómetros cada 2 minutos y los envía a Cloudflare, que los entrega al mapa.
 
-La rama tiene una sola versión, que se reemplaza en cada lectura: no acumula historia.
-Uso: python captura/en_vivo.py --carpeta vivo --minutos 13
+Solo funciona dentro de GitHub Actions. Uso: python captura/en_vivo.py --minutos 13
 """
 import argparse
 import json
-import subprocess
+import os
 import sys
 import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -16,6 +16,7 @@ import calidad  # noqa: E402
 import capturar  # noqa: E402
 import config as c  # noqa: E402
 
+DESTINO = "https://lluvia-en-vivo.sebastian-taborda-ochoa1995.workers.dev/pluvios"
 CADA_S = 120
 MARGEN_S = 50  # el SIATA publica en los minutos pares y tarda unos segundos
 
@@ -32,18 +33,24 @@ def leer(ahora, traer=capturar.descargar):
                         "zonas": calidad.resumir_zonas(estaciones, capturar.leer_zonas())}}
 
 
-def publicar(carpeta, datos):
-    capturar.escribir(carpeta / "pluvios.json", json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode())
-    git = ["git", "-C", str(carpeta)]
-    subprocess.run([*git, "add", "pluvios.json"], check=True, timeout=30)
-    arbol = subprocess.run([*git, "write-tree"], check=True, capture_output=True, text=True, timeout=30).stdout.strip()
-    version = subprocess.run([*git, "commit-tree", arbol, "-m", "Lectura en vivo"], check=True, capture_output=True, text=True, timeout=30).stdout.strip()
-    subprocess.run([*git, "push", "-qf", "origin", f"{version}:refs/heads/vivo"], check=True, timeout=60)
+def identificacion(entorno=os.environ):
+    """Pide a GitHub una identificación firmada que dura unos minutos. No es una clave guardada."""
+    pedido = urllib.request.Request(f"{entorno['ACTIONS_ID_TOKEN_REQUEST_URL']}&audience=lluvia-en-vivo",
+                                    headers={"Authorization": f"Bearer {entorno['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}"})
+    with urllib.request.urlopen(pedido, timeout=15) as r:
+        return json.load(r)["value"]
+
+
+def publicar(datos):
+    cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode()
+    pedido = urllib.request.Request(DESTINO, data=cuerpo, method="PUT", headers={
+        "Authorization": f"Bearer {identificacion()}", "Content-Type": "application/json", "User-Agent": c.AGENTE})
+    with urllib.request.urlopen(pedido, timeout=20) as r:
+        r.read()
 
 
 def main():
     o = argparse.ArgumentParser()
-    o.add_argument("--carpeta", type=Path, required=True)
     o.add_argument("--minutos", type=float, default=13)
     o = o.parse_args()
     fin, anterior, buenas = time.time() + o.minutos * 60, None, 0
@@ -51,11 +58,11 @@ def main():
         try:
             datos = leer(datetime.now(calidad.BOGOTA))
             if datos["pluvios"]["hora"] != anterior:
-                publicar(o.carpeta, datos)
+                publicar(datos)
                 anterior = datos["pluvios"]["hora"]
             buenas += 1
             print(datos["leido"], anterior, flush=True)
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
+        except (OSError, ValueError, KeyError) as error:
             print(f"lectura fallida: {error}", file=sys.stderr, flush=True)
         pausa = espera(time.time())
         if time.time() + pausa > fin:

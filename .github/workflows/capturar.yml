@@ -62,8 +62,13 @@ jobs:
 
   # Solo pluviómetros, cada 2 minutos. Si falla, el trabajo de arriba sigue igual.
   en-vivo:
+    # El reloj de GitHub es solo el respaldo del trabajo de arriba.
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write   # para identificarse ante Cloudflare sin guardar claves
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,14 +76,4 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Leer los pluviómetros cada 2 minutos
-        run: |
-          git config --global user.name "capturador"
-          git config --global user.email "capturador@users.noreply.github.com"
-          # El reloj de GitHub es el respaldo: si hay una lectura reciente, no repite.
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && git fetch -q --depth 1 origin vivo 2>/dev/null; then
-            if [ $(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) )) -lt 360 ]; then exit 0; fi
-          fi
-          git worktree add -q --detach vivo
-          git -C vivo rm -rfq .
-          python captura/en_vivo.py --carpeta vivo --minutos 13
+      - run: python captura/en_vivo.py --minutos 13
