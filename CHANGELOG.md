@@ -2,6 +2,7 @@
 
 ## 0.3.0 — 2026-12-31
 
+- Portada del repositorio en inglés; la versión en español pasa a `README.es.md`.
 - Despertador en Cloudflare; el horario de GitHub pasa a ser respaldo.
 
 ## 0.2.0 — 2026-12-31
