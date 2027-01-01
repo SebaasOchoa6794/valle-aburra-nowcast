@@ -16,7 +16,7 @@ Después todo corre solo. La única clave es la del despertador.
 ```sh
 git fetch origin datos
 git worktree add datos origin/datos
-python captura/informe.py datos
+python captura/informe.py datos 2026-12-31T23:00   # desde que funciona el despertador
 ```
 
 Se avanza si los pluviómetros alcanzan el 95 % durante 7 días.
