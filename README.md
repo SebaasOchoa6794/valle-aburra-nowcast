@@ -6,7 +6,7 @@ A live, mobile-first rain map for Medellín and its metropolitan area in Colombi
 
 **[Open the live map](https://sebaasochoa6794.github.io/valle-aburra-nowcast/)** · [Leer en español](README.es.md)
 
-In 2026 the city's public rain radar was taken offline because of equipment errors. This project combines 176 rain gauges with the remaining radar images to show where it is raining, where it is dry, and where nobody is measuring.
+The project started in December 2026, while the city's public rain radar was reported out of service. It combines 176 rain gauges with the radar images that are still published to show where it is raining, where it is dry, and where nobody is measuring.
 
 > **Status: pilot.** The pipeline is running a 7-day reliability test that started on December 31, 2026. It has not yet been checked against a real storm, and it does not forecast rain. This is an unofficial community tool and does not replace alerts from SIATA, the local early-warning system.
 
@@ -22,7 +22,7 @@ The first version showed rain over most of Medellín on a dry night.
 2. **Evidence.** Across 12 radar frames covering one hour, 94% of the echoes near gauges showed up in at least 60% of the frames. Storms move; these did not.
 3. **Likely cause.** The radar beam was bouncing off mountains and buildings, known as ground clutter.
 4. **Fix.** Each radar pixel is now compared with gauges within 3 km and with its own recent history. Fixed echoes over dry ground are hidden. The rest are labeled *confirmed*, *possible* or *unconfirmed*.
-5. **Second pass.** The first filter still announced "possible rain" because of 28 noisy pixels, so the threshold was tightened and replayed against every captured frame.
+5. **Second pass.** The first filter still announced "possible rain" because of weak noise, so the thresholds were tightened and replayed over 10 captured frames.
 
 ![Radar before and after filtering](docs/img/radar-before-after.jpg)
 
