@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.5.0 — 2027-01-01
+
+- El mapa se puede instalar como ícono en Android, iPhone y computador, con un botón y una guía de tres pasos.
+- No usa service worker: así el navegador no guarda una copia vieja del mapa.
+
 ## 0.4.1 — 2027-01-01
 
 - Corregido: tras una publicación, el navegador podía mezclar archivos viejos y nuevos y el mapa no abría. Cada publicación lleva ahora su versión en los archivos.

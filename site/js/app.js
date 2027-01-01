@@ -1,4 +1,5 @@
 import { BASE, esEjemplo, leer, repetir } from './datos.js';
+import { prepararInstalacion } from './instalar.js';
 import { LIMITES, clase, estimar, leerRadar, pintar } from './superficie.js';
 
 const $ = (id) => document.getElementById(id);
@@ -205,6 +206,7 @@ $('compartir').onclick = async () => {
   } catch { /* la persona canceló */ }
 };
 
+prepararInstalacion();
 encuadrar();
 await dibujarZonas();
 await actualizar();

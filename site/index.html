@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#0d1319">
 <meta name="description" content="Mapa comunitario de la lluvia medida en Medellín y el Valle de Aburrá.">
 <title>¿Dónde llueve? Valle de Aburrá</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Dónde llueve">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -52,7 +56,12 @@
       <li><i></i>Sin confirmar</li>
     </ul>
   </div>
-  <button id="abrir" type="button" aria-expanded="false" aria-controls="lista">Ver todas las zonas</button>
+  <div class="acciones">
+    <button id="abrir" type="button" aria-expanded="false" aria-controls="lista">Ver todas las zonas</button>
+    <button id="instalar" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>Instalar
+    </button>
+  </div>
   <div id="lista" hidden>
     <h2>Dónde llueve más</h2>
     <ol id="lluviosas"></ol>
@@ -65,8 +74,22 @@
   </div>
 </section>
 
+<dialog id="guia" aria-labelledby="guia-titulo">
+  <img src="iconos/icono-192.png" alt="" width="56" height="56">
+  <h2 id="guia-titulo">Ponlo en tu celular</h2>
+  <p class="resumen">Queda como una app. Es gratis y no ocupa casi nada.</p>
+  <ol id="pasos"></ol>
+  <button id="cerrar-guia" type="button">Entendido</button>
+</dialog>
+
 <script src="vendor/leaflet.js"></script>
 <script>
+// El navegador avisa muy temprano que se puede instalar; se guarda para usarlo con el botón.
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.avisoInstalar = e;
+  dispatchEvent(new Event('avisoinstalar'));
+});
 // Si el mapa no logra arrancar, se dice en vez de quedar cargando para siempre.
 setTimeout(() => {
   const t = document.getElementById('titular');

@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Dónde llueve · Valle de Aburrá",
+  "short_name": "Dónde llueve",
+  "description": "Mapa comunitario de la lluvia medida en Medellín y el Valle de Aburrá.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1319",
+  "theme_color": "#0d1319",
+  "categories": ["weather"],
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
